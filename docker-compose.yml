@@ -1,0 +1,29 @@
+services:
+  demo-db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: demo
+      POSTGRES_PASSWORD: demo
+      POSTGRES_DB: bookstore
+    ports:
+      - "5433:5432"
+    volumes:
+      - ./demo/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U demo -d bookstore"]
+      interval: 2s
+      timeout: 5s
+      retries: 10
+
+  schemalive:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://demo:demo@demo-db:5432/bookstore
+    volumes:
+      - .:/app
+    working_dir: /app
+    depends_on:
+      demo-db:
+        condition: service_healthy
+    profiles:
+      - tools

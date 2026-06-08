@@ -1,0 +1,16 @@
+.schemalive/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+.env
+*.html
+!docs/examples/*.html
+!schemalive/templates/*.html
+.pytest_cache/
+.coverage
+htmlcov/
+.ruff_cache/
